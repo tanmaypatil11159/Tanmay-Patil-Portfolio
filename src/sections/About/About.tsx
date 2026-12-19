@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { GraduationCap, MapPin, Target } from 'lucide-react';
+import { GraduationCap, MapPin } from 'lucide-react';
 import { gsap } from '../../animations/gsapConfig';
 import { animateSectionStagger } from '../../animations/sectionAnimations';
 import { SectionHeader } from '../../components/common/SectionHeader';
