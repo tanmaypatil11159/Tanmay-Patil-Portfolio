@@ -107,7 +107,6 @@ export default function App() {
 
       <main id="main-content">
         <Hero
-          onResumeClick={handleResumeClick}
           onPlaceholderClick={showToast}
         />
         <About />
