@@ -10,7 +10,7 @@ export const experiences: ExperienceItem[] = [
     index: '01',
     organization: "Pulzion'25",
     role: 'Hackathon Volunteer — Event Operations & Coordination',
-    type: 'Volunteering',
+    type: 'Leadership',
     period: '2025',
     isPeriodPlaceholder: false,
     location: 'PICT, Pune',
