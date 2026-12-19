@@ -62,7 +62,7 @@ export const personalInfo: PersonalInfo = {
   email: 'itanmaypatil@gmail.com',
   isEmailPlaceholder: false,
   // TODO: Place your PDF at public/resume/Tanmay_Patil_Resume.pdf and set isResumePlaceholder to false
-  resumeUrl: '/resume/Tanmay_Patil_Resume.pdf',
+  resumeUrl: '/resume/tanmay-patil-resume.pdf',
   isResumePlaceholder: false,
   // Configure VITE_FORMSPREE_ENDPOINT in your .env file (e.g. https://formspree.io/f/xxxxxxx)
   formspreeEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT ?? '',
