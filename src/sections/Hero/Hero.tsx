@@ -84,7 +84,7 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
 
           <MagneticButton>
             <a
-              href="/resume/Tanmay_Patil_Resume.pdf"
+              href="/resume/tanmay-patil-resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-line-strong bg-surface/85 px-6 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:border-ink/40 hover:bg-elevated"

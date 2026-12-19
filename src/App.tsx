@@ -103,7 +103,7 @@ export default function App() {
         Skip to main content
       </a>
 
-      <Navbar onResumeClick={handleResumeClick} />
+      <Navbar />
 
       <main id="main-content">
         <Hero

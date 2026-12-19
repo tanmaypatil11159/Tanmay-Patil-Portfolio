@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, Menu, X } from 'lucide-react';
@@ -10,10 +11,6 @@ import { cn } from '../../utils/cn';
 import { scrollToSection } from '../../utils/scrollTo';
 import { Logo } from '../common/Logo';
 
-interface NavbarProps {
-  onResumeClick: () => void;
-}
-
 const OBSERVED_SECTIONS: SectionId[] = [
   'home',
   'about',
@@ -23,7 +20,9 @@ const OBSERVED_SECTIONS: SectionId[] = [
   'contact',
 ];
 
-export function Navbar({ onResumeClick }: NavbarProps) {
+const RESUME_URL = '/resume/Tanmay_Patil_Resume.pdf';
+
+export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { isScrolled } = useScrollState(36);
   const activeSection = useActiveSection(OBSERVED_SECTIONS);
@@ -31,6 +30,7 @@ export function Navbar({ onResumeClick }: NavbarProps) {
 
   useEffect(() => {
     if (!mobileOpen) return;
+
     lenis?.stop();
     document.body.style.overflow = 'hidden';
 
@@ -39,6 +39,7 @@ export function Navbar({ onResumeClick }: NavbarProps) {
     };
 
     window.addEventListener('keydown', onKeyDown);
+
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
@@ -46,7 +47,10 @@ export function Navbar({ onResumeClick }: NavbarProps) {
     };
   }, [mobileOpen, lenis]);
 
-  const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
     event.preventDefault();
     setMobileOpen(false);
     scrollToSection(href, lenis);
@@ -80,6 +84,7 @@ export function Navbar({ onResumeClick }: NavbarProps) {
           <ul className="hidden items-center gap-1 md:flex">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
+
               return (
                 <li key={item.id}>
                   <a
@@ -87,15 +92,22 @@ export function Navbar({ onResumeClick }: NavbarProps) {
                     onClick={(e) => handleNavClick(e, item.href)}
                     className={cn(
                       'relative inline-flex items-center px-3.5 py-2 text-sm font-medium transition-colors duration-200',
-                      isActive ? 'text-ink' : 'text-ink-muted hover:text-ink',
+                      isActive
+                        ? 'text-ink'
+                        : 'text-ink-muted hover:text-ink',
                     )}
                     aria-current={isActive ? 'page' : undefined}
                   >
                     {item.label}
+
                     {isActive && (
                       <motion.span
                         layoutId="navbar-active-indicator"
-                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        transition={{
+                          type: 'spring',
+                          stiffness: 380,
+                          damping: 32,
+                        }}
                         className="absolute right-3.5 bottom-0.5 left-3.5 h-[1.5px] rounded-full bg-lime-electric"
                         aria-hidden="true"
                       />
@@ -108,19 +120,21 @@ export function Navbar({ onResumeClick }: NavbarProps) {
 
           {/* Right CTA + Mobile Toggle */}
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={onResumeClick}
+            <a
+              href={RESUME_URL}
+              download="Tanmay_Patil_Resume.pdf"
               className="hidden cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-surface/80 px-4 py-2 text-xs font-medium text-ink transition-all duration-300 hover:border-lime-electric/60 hover:bg-elevated hover:text-lime-electric sm:inline-flex"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Download Resume</span>
-            </button>
+            </a>
 
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={
+                mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
+              }
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-menu"
               className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface/90 text-ink transition-colors hover:border-line-strong md:hidden"
@@ -156,6 +170,7 @@ export function Navbar({ onResumeClick }: NavbarProps) {
               >
                 <Logo showText />
               </a>
+
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
@@ -171,22 +186,29 @@ export function Navbar({ onResumeClick }: NavbarProps) {
                 <ul className="space-y-2">
                   {navItems.map((item, idx) => {
                     const isActive = activeSection === item.id;
+
                     return (
                       <motion.li
                         key={item.id}
                         initial={{ opacity: 0, x: -16 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.04 * idx, duration: 0.3 }}
+                        transition={{
+                          delay: 0.04 * idx,
+                          duration: 0.3,
+                        }}
                       >
                         <a
                           href={item.href}
                           onClick={(e) => handleNavClick(e, item.href)}
                           className={cn(
                             'flex items-center justify-between border-b border-line py-4 font-display text-2xl font-medium transition-colors',
-                            isActive ? 'text-lime-electric' : 'text-ink hover:text-lime-electric',
+                            isActive
+                              ? 'text-lime-electric'
+                              : 'text-ink hover:text-lime-electric',
                           )}
                         >
                           <span>{item.label}</span>
+
                           <span className="font-mono text-xs text-ink-muted">
                             0{idx + 1}
                           </span>
@@ -198,19 +220,19 @@ export function Navbar({ onResumeClick }: NavbarProps) {
               </nav>
 
               <div className="space-y-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onResumeClick();
-                  }}
+                <a
+                  href={RESUME_URL}
+                  download="Tanmay_Patil_Resume.pdf"
+                  onClick={() => setMobileOpen(false)}
                   className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-lime-electric px-6 py-3.5 text-sm font-medium text-obsidian transition-colors hover:bg-[#d2ff4f]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>Download Resume</span>
-                </button>
+                </a>
+
                 <p className="text-center font-mono text-xs text-ink-muted">
-                  {personalInfo.education.shortInstitution} · {personalInfo.location}
+                  {personalInfo.education.shortInstitution} ·{' '}
+                  {personalInfo.location}
                 </p>
               </div>
             </div>
