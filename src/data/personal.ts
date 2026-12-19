@@ -5,8 +5,8 @@ import type { PersonalInfo } from '../types';
  * Update email, resumeUrl, and VITE_FORMSPREE_ENDPOINT (in .env) before deploying.
  */
 export const personalInfo: PersonalInfo = {
-  name: 'Sharayu Patil',
-  firstName: 'Sharayu',
+  name: 'Tanmay Patil',
+  firstName: 'Tanmay',
   lastName: 'Patil',
   monogram: 'TP',
   greeting: "HELLO, I'M",
