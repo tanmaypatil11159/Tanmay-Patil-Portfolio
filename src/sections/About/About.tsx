@@ -117,19 +117,7 @@ export function About() {
             </div>
 
             {/* Aspiring Role Callout */}
-            <div
-              data-stagger-item
-              className="flex items-start gap-3.5 rounded-2xl border border-line bg-surface/60 px-5 py-4"
-            >
-              <Target
-                className="mt-0.5 h-4 w-4 shrink-0 text-lime-electric"
-                aria-hidden="true"
-              />
-              <p className="text-sm leading-relaxed text-ink-secondary">
-                Aspiring Software Development Engineer interested in scalable
-                systems, full-stack products, and AI-assisted workflows.
-              </p>
-            </div>
+            
           </div>
         </div>
       </div>

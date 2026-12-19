@@ -69,7 +69,8 @@ export type SkillCategoryId =
   | 'ml'
   | 'testing'
   | 'cloud'
-  | 'tools';
+  | 'tools'
+  | 'ai-tools';
 
 export interface SkillLogoProps {
   className?: string;

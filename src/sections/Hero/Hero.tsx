@@ -48,16 +48,7 @@ export function Hero({ onResumeClick, onPlaceholderClick }: HeroProps) {
       {/* Centered Full-Page Typographic Hero */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-5 py-14 text-center sm:px-8 lg:px-10">
         {/* Minimal Context Label */}
-        <div
-          data-hero-fade
-          className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/80 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.18em] text-ink-secondary uppercase"
-        >
-          <span
-            className="h-1.5 w-1.5 rounded-full bg-lime-electric animate-pulse-subtle"
-            aria-hidden="true"
-          />
-          <span>{personalInfo.education.shortInstitution} · Computer Engineering</span>
-        </div>
+        
 
         {/* Full-Width Minimal Typing Introduction */}
         <HeroVisual />
@@ -91,19 +82,23 @@ export function Hero({ onResumeClick, onPlaceholderClick }: HeroProps) {
             </a>
           </MagneticButton>
 
+
           <MagneticButton>
-            <button
-              type="button"
-              onClick={onResumeClick}
+            <a
+              href="/resume/Tanmay-Patil-Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-line-strong bg-surface/85 px-6 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:border-ink/40 hover:bg-elevated"
+              aria-label="View resume in a new tab"
             >
-              <Download
-                className="h-4 w-4 text-ink-secondary transition-colors duration-300 group-hover:text-lime-electric"
+              <span>View Resume</span>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
-              <span>Download Resume</span>
-            </button>
+            </a>
           </MagneticButton>
+
         </div>
 
         {/* Social Links */}

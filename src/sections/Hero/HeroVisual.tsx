@@ -74,26 +74,32 @@ export function HeroVisual() {
   }, [prefersReduced, roles]);
 
   return (
-    <div data-hero-visual className="flex flex-col items-center text-center">
-      {/* Primary Hero Headline (static off-white typography) */}
-      <h1 className="font-display text-[clamp(2.5rem,7.2vw,5.75rem)] font-bold leading-[1.05] tracking-[-0.04em] text-ink">
-        Hi, I&apos;m {personalInfo.name}.
-      </h1>
+    
+<div data-hero-visual className="flex flex-col items-center text-center">
 
-      {/* Screen-reader friendly static summary */}
-      <span className="sr-only">{roles.join(', ')}</span>
+  {/* Small introductory text */}
+  <span className="mb-2 font-display text-[clamp(1.1rem,2.5vw,1.75rem)] font-medium tracking-wide text-ink-secondary">
+    Hey, It's
+  </span>
 
-      {/* Animated typing phrase + minimal blinking cursor (fixed min-height prevents layout shift) */}
-      <p
-        aria-hidden="true"
-        className="mt-3 flex min-h-[1.3em] items-center justify-center font-display text-[clamp(1.65rem,4.6vw,3.5rem)] font-semibold leading-[1.18] tracking-[-0.03em] text-[#B6F542]"
-      >
-        <span>{displayedText}</span>
-        <span
-          className="ml-1.5 inline-block h-[0.9em] w-[3.5px] bg-[#B6F542] animate-cursor-blink"
-          aria-hidden="true"
-        />
-      </p>
-    </div>
+  {/* Main Hero Name */}
+  <h1 className="font-display text-[clamp(3rem,8vw,6.5rem)] font-bold leading-[1.05] tracking-[-0.05em] text-ink">
+    {personalInfo.name}.
+  </h1>
+
+  {/* Screen-reader friendly static summary */}
+  <span className="sr-only">{roles.join(', ')}</span>
+
+  {/* Animated typing phrase */}
+  <p
+    aria-hidden="true"
+    className="mt-4 flex min-h-[1.3em] items-center justify-center font-display text-[clamp(1.5rem,4.2vw,3.25rem)] font-semibold leading-[1.18] tracking-[-0.03em] text-[#B6F542]"
+  >
+    <span>{displayedText}</span>
+    <span className="ml-1.5 inline-block h-[0.9em] w-[3.5px] bg-[#B6F542] animate-cursor-blink" />
+  </p>
+
+</div>
+
   );
 }

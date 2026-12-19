@@ -9,7 +9,7 @@ export const personalInfo: PersonalInfo = {
   firstName: 'Tanmay',
   lastName: 'Patil',
   monogram: 'TP',
-  greeting: "HELLO, I'M",
+  greeting: "HELLO, It's",
   heroRoleLine: 'Full-Stack Developer | UI/UX Enthusiast | Problem Solver',
   heroRoles: [
     'Full-Stack Developer',
@@ -40,11 +40,11 @@ export const personalInfo: PersonalInfo = {
     'Algorithmic problem solving',
   ],
   education: {
-    degree: 'B.E. in Computer Engineering',
+    degree: 'B.E. in Computer Engineering - GPA: 9.33',
     institution: 'Pune Institute of Computer Technology (PICT), Pune',
     shortInstitution: 'PICT, Pune',
     location: 'Pune, India',
-    statusNote: 'Update graduation year & CGPA in src/data/personal.ts',
+    statusNote: 'Update graduation year & CGPA of 9.33',
   },
   aboutHeading: 'Beyond the Code.',
   aboutParagraphs: [
@@ -54,7 +54,7 @@ export const personalInfo: PersonalInfo = {
   ],
   aboutHighlights: [
     { label: 'Focus', value: 'Full-Stack & Scalable Systems' },
-    { label: 'Core Language', value: 'C++ / TypeScript / Python' },
+    { label: 'Core Language', value: 'C++' },
     { label: 'Exploration', value: 'GenAI & LLM Applications' },
     { label: 'Mindset', value: 'DSA & Clean Architecture' },
   ],
@@ -63,7 +63,7 @@ export const personalInfo: PersonalInfo = {
   isEmailPlaceholder: false,
   // TODO: Place your PDF at public/resume/Tanmay_Patil_Resume.pdf and set isResumePlaceholder to false
   resumeUrl: '/resume/Tanmay_Patil_Resume.pdf',
-  isResumePlaceholder: true,
+  isResumePlaceholder: false,
   // Configure VITE_FORMSPREE_ENDPOINT in your .env file (e.g. https://formspree.io/f/xxxxxxx)
   formspreeEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT ?? '',
   footerCredit: 'Designed & Built by Tanmay Patil.',
